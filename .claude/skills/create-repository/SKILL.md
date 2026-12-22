@@ -234,7 +234,7 @@ class XsService:
 - **Route tests**: that each domain error comes out as the right status code
   and `{"detail": …}`.
 - Follow the repo's test-ID convention where it has one (Sinapsis, Xolo:
-  `XXX-NNN`, see `docs/WORKFLOW.md`). A behaviour without a test ID isn't built.
+  `XXX-NNN`, see the workspace's `docs/WORKFLOW.md` (`../docs/WORKFLOW.md`)). A behaviour without a test ID isn't built.
 
 ## 6. Checklist
 

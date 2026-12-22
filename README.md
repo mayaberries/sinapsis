@@ -8,11 +8,9 @@
 |---|---|
 |📣 Pitch ([EN](assets/en/PITCH.md) · [ES](assets/es/PITCH.md))|The product pitch: what we aim to solve and what the pilot includes|
 |🔬 Research ([EN](assets/en/RESEARCH.md) · [ES](assets/es/RESEARCH.md))|Practitioners' pain points and the prioritized feature list (Tier 1–3)|
-|🗺️ Roadmap ([EN](docs/ROADMAP.md) · [ES](docs/ROADMAP_es.md))|The eight stages in order, with a few points per stage and the open decisions|
-|🧪 [POC](docs/stages/01-poc.md)|The current stage: what it demonstrates, exit criteria and stories in build order|
+|🗺️ [Roadmap](https://github.com/mayaberries/board/blob/main/PROJECTS/SINAPSIS/ROADMAP.md) ([ES](https://github.com/mayaberries/board/blob/main/PROJECTS/SINAPSIS/ROADMAP_es.md))|The eight stages, the current one ([POC](https://github.com/mayaberries/board/blob/main/PROJECTS/SINAPSIS/stages/01-poc.md)) and its stories, on the private [board](https://github.com/mayaberries/board)|
 |🧭 [Decisions](docs/DECISIONS.md)|The principles every stage follows and the technical decisions made|
-|🔁 [Workflow](docs/WORKFLOW.md)|The shared vocabulary, how stages map to GitHub and the test-driven cycle|
-|🗂️ [Boards](docs/boards/README.md)|Stories and tickets grouped by domain across stages|
+|🔁 [Workflow](https://github.com/mayaberries/slingshot/blob/main/docs/WORKFLOW.md)|How tickets, test IDs and the test-driven cycle work across Maya's repos|
 |📅 [Kalens](https://github.com/mayaberries/kalens)|The scheduling engine the backend is built on|
 
 ## 🚀 Getting started

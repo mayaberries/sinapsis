@@ -2,22 +2,18 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Project state
+## What this is
 
 Sinapsis ("synapse" in Spanish) is at the POC stage. The app lives in `backend/` and `frontend/`; the rest of the repo is documentation:
 
 - `README.md`: product vision, core entities and how to run the app from a fresh clone.
 - `assets/{en,es}/RESEARCH.md`: practitioner pain-point research and a prioritized feature list (Tier 1–3). Treat it as the product spec until a real one exists.
 - `assets/{en,es}/PITCH.md`: product pitch.
-- `docs/ROADMAP.md` (English) and `docs/ROADMAP_es.md` (Spanish): roadmap timeline: the eight stages in order, a few points per stage, and cross-stage open decisions. Keep both in sync.
-- `docs/stages/NN-*.md`: one file per stage (English only, internal): what it demonstrates, exit criteria, its stories (each tagged with its board) and that stage's open decisions.
-- `docs/DECISIONS.md`: where to look up why things are built the way they are (English, internal): the principles every stage follows and the technical decisions made (frontend: Astro + Vue, TypeScript PWA; backend: Python/FastAPI with Kalens and Xolo). When an open decision in a stage file is made, record it here and in that stage's "Decisions made".
-- `docs/boards/`: one file per board (English, internal), indexed in `docs/boards/README.md`. Boards group stories by domain across stages; each GitHub issue gets one `board:XXX` label, and the prefix is also the test ID prefix (`XXX-NNN`). Each story in a stage file names its board in parentheses; when an issue is created, add it to its board's tickets table.
-- `docs/WORKFLOW.md`: workflow spec (English, internal): the shared vocabulary (stage, story, task, board, ticket, test ID; never "area"), how they map to GitHub milestones, issues and labels, and the test-driven cycle each story follows. Only the POC's stories are ordered; later stages get ordered when they start.
+- `docs/DECISIONS.md`: where to look up why things are built the way they are (English, internal): the principles every stage follows and the technical decisions made (frontend: Astro + Vue, TypeScript PWA; backend: Python/FastAPI with Kalens and Xolo). When an open decision is made, record it here and remove it from its stage file on the board.
 
-GitHub issues follow `docs/WORKFLOW.md`: every story and task has a milestone (its stage), a `stage:` label and one `board:` label; stories also carry `story`, tasks are sub-issues of their story. Use the project skills `create-story`, `create-task` and `close-ticket` to create and close them, so titles, bodies, labels and the board/stage records stay consistent.
+Tasks, stories, stages and the roadmap live on the board, not here: the `SINAPSIS` board and `PROJECTS/SINAPSIS/` (`ROADMAP.md`, `ROADMAP_es.md`, `stages/NN-*.md`, `domains.md`) in `../board`. Test ID prefixes (`PLT`, `AUT`, `SES`…) are the domains listed in `domains.md`. How tickets and test IDs work, and the ticket skills, are the workspace's: `../CLAUDE.md` and `../docs/WORKFLOW.md`. Docs follow `../docs/STYLE.md`.
 
-The POC depends on two of the user's own libraries: [Kalens](https://github.com/mayaberries/kalens) (scheduling engine, Python/FastAPI/PostgreSQL/Redis; it sets the backend stack and expects the host to provide users and auth) and Xolo (authentication, not created yet; to be extracted from another project). See `docs/stages/01-poc.md`.
+The POC depends on two of the user's own libraries: [Kalens](https://github.com/mayaberries/kalens) (scheduling engine, Python/FastAPI/PostgreSQL/Redis; it sets the backend stack and expects the host to provide users and auth) and Xolo (authentication, `../xolo`, being extracted from pets-appts). See `PROJECTS/SINAPSIS/stages/01-poc.md` on the board.
 
 `assets/en` and `assets/es` hold the same documents in English and Spanish; when one changes, update its counterpart. The repo is also an Obsidian vault (`.obsidian/` config is tracked, workspace state is not). The code folders (`backend/`, `frontend/`, `scripts/`) are excluded from it in `.obsidian/app.json` and hidden from its file explorer by the `hide-code-folders` CSS snippet; add any new top-level code folder to both.
 
@@ -33,6 +29,7 @@ Needs Docker; the setup script installs the rest. Run `make help` for the full l
 
 - `make test`: every suite. One at a time: `make test-backend` (pytest, against `<db>_test`, which the migrations recreate per session; every test's writes are rolled back), `make test-unit` (Vitest + Vue Test Utils, plus type tests) and `make test-e2e` (Playwright on the production build, Moto G4 profile; `pnpm test:e2e` first downloads the Chromium build its Playwright version pins, a no-op once it's there. Only Chromium is used).
 - `make test-sanity`: only the tests tagged sanity (quick checks that the platform itself works), in every suite.
+- `./verify.sh [TEST-ID …]`: the definition of done. With IDs, lint, then only the suites and tests that carry them (fails if an ID is in no test); without, lint, typecheck and every suite.
 - **One test case:** `ID=PLT-002` on any of them (`make test ID=PLT-006` runs it everywhere). Directly: `cd backend && uv run pytest --test-id PLT-002`, `cd frontend && pnpm test:unit -t PLT-006` or `pnpm test:e2e --grep PLT-005`.
 
 **CI** (`.github/workflows/ci.yml`) runs on every pull request and every push to `main`:
