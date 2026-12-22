@@ -1,8 +1,8 @@
 # 🧭 Sinapsis: decisions
 
-← [Roadmap](ROADMAP.md)
+← [README](../README.md) · [Roadmap](https://github.com/mayaberries/board/blob/main/PROJECTS/SINAPSIS/ROADMAP.md) (board)
 
-> Look here first when you need to know why Sinapsis is built the way it is: the principles every stage follows and the decisions already made. Decisions still open live in each [stage](stages/) file and in the roadmap; once made, they're recorded here.
+> Look here first when you need to know why Sinapsis is built the way it is: the principles every stage follows and the decisions already made. Decisions still open live in each stage file and in the roadmap, on the [board](https://github.com/mayaberries/board/blob/main/PROJECTS/SINAPSIS/ROADMAP.md); once made, they're recorded here.
 
 ## 📐 Principles
 
@@ -151,4 +151,4 @@ Newest first. Each one says when it was made, what was decided, why, and what it
 **Implies**
 
 - Kalens needs users and authentication from its host, so Xolo comes before it in the POC.
-- How a workshop session (many participants at once) maps onto Kalens' single-subject appointments is still open; see the [POC](stages/01-poc.md).
+- How a workshop session (many participants at once) maps onto Kalens' single-subject appointments is still open; see the [POC](https://github.com/mayaberries/board/blob/main/PROJECTS/SINAPSIS/stages/01-poc.md) stage on the board.
